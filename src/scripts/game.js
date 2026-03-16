@@ -30,21 +30,45 @@ export default class Game {
          case "ArrowUp":
          case "Up":
             this.player.keyManager.upPressed();
+            break;
          case "ArrowDown":
          case "Down":
-            this.player.keyManager.upPressed();
+            this.player.keyManager.downPressed();
+            break;
          default : return;
       }
       event.preventDefault();
    }
-   
+
+   keyUpActionHandler(event) {
+   switch (event.key) {
+      case "ArrowLeft":
+      case "Left":
+         this.player.keyManager.leftReleased();
+         break;
+      case "ArrowRight":
+      case "Right":
+         this.player.keyManager.rightReleased();
+         break;
+      case "ArrowUp":
+      case "Up":
+         this.player.keyManager.upReleased();
+         break;
+      case "ArrowDown":
+      case "Down":
+         this.player.keyManager.downReleased();
+         break;
+      default : return;
+      }
+      event.preventDefault();
+   }
 
 
    animate(){
       this.context.clearRect(0,0,this.canvas.width,this.canvas.height);
       this.player.handleMoveKeys();
-      this.player.move(this.canvas);
       this.player.draw(this.context);
+      this.player.move(this.canvas);
       //this.rockets.forEach( elt=>elt.move(this.canvas));
       //this.eggs.forEach(elt=>elt.move(this.canvas));
       //getsion des collision
