@@ -6,12 +6,12 @@ import greenEggImgSrc from "./assets/images/green-egg.png";
 
 export default class Egg extends Mobile{
 
-    static tab_img=[blueEggImgSrc,yellowEggImgSrc,greenEggImgSrc];
+    static TAB_IMG=[blueEggImgSrc,yellowEggImgSrc,greenEggImgSrc];
     static HEIGHT=83;
     static WIDTH=64;
 
     constructor(x){
-        super(x,-Egg.HEIGHT,0,4,tab_img[Math.floor(Math.random()*tab_img.size())]);
+        super(x,-Egg.HEIGHT,0,4,Egg.TAB_IMG[Math.floor(Math.random()*3)]);
         this.isOut=false;
     }
 

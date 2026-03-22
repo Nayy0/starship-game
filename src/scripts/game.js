@@ -74,9 +74,10 @@ export default class Game {
       this.context.clearRect(0,0,this.canvas.width,this.canvas.height);
       this.player.handleMoveKeys();
       this.player.draw(this.context);
+      this.eggs.forEach(elt=>elt.draw(this.context));
       this.player.move(this.canvas);
       //this.rockets.forEach( elt=>elt.move(this.canvas));
-      //this.eggs.forEach(elt=>elt.move(this.canvas));
+      this.eggs.forEach(elt=>elt.move(this.canvas));
       //gestion des collision
       this.animation=window.requestAnimationFrame(this.animate.bind(this));
    }
