@@ -2,8 +2,8 @@ import Basket from "./basket";
 import Egg from "./egg";
 export default class Game {
 
-   canvas;
-   context;
+   static INCR=100;
+   static DECR=500;
 
    constructor(canvas) {
       this.canvas = canvas;
@@ -13,11 +13,7 @@ export default class Game {
       this.rockets=[];
       this.score=0;
       this.animation=null;
-      this.timer=setInterval(() => {
-         if(Math.random()<=0.75){   
-            this.eggs.push(new Egg(Math.floor(Math.random()*this.canvas.width)-Egg.WIDTH));
-         }
-      },1000);
+      this.timer=null;
    }
 
    /** donne accès au canvas correspondant à la zone de jeu */
@@ -74,11 +70,19 @@ export default class Game {
       this.context.clearRect(0,0,this.canvas.width,this.canvas.height);
       this.player.handleMoveKeys();
       this.player.draw(this.context);
-      this.eggs.forEach(elt=>elt.draw(this.context));
+      
       this.player.move(this.canvas);
       //this.rockets.forEach( elt=>elt.move(this.canvas));
+      
       this.eggs.forEach(elt=>elt.move(this.canvas));
-      //gestion des collision
+      this.eggs=this.eggs.filter(elt=>!elt.isOut);
+      this.eggs.forEach(elt=>{
+         if (elt.collisionWith(this.player)){
+            this.increaseScore();
+         }
+         });
+      this.eggs=this.eggs.filter(elt=>!elt.collisionWith(this.player));
+      this.eggs.forEach(elt=>elt.draw(this.context));
       this.animation=window.requestAnimationFrame(this.animate.bind(this));
    }
 
@@ -86,17 +90,24 @@ export default class Game {
     if(this.animation!=null){
       window.cancelAnimationFrame(this.animation);
       this.animation=null;
+      clearInterval(this.timer);
     }else{
+      this.timer=setInterval(() => {
+         if(Math.random()<=0.75){   
+            this.eggs.push(new Egg(Math.floor(Math.random()*this.canvas.width)-Egg.WIDTH));
+         }
+      },1000);
       this.animate();
+
     }
   }
 
    increaseScore(){
-      this.score=this.score+100;
+      this.score=this.score+Game.INCR;
    }
 
    decreaseScore(){
-      this.score=this.score-500;
+      this.score=this.score-Game.DECR;
    }
 }
 

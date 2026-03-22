@@ -11,7 +11,7 @@ export default class Egg extends Mobile{
     static WIDTH=64;
 
     constructor(x){
-        super(x,-Egg.HEIGHT,0,4,Egg.TAB_IMG[Math.floor(Math.random()*3)]);
+        super(x,-Egg.HEIGHT,0,4,Egg.TAB_IMG[Math.floor(Math.random()*3)],Egg.WIDTH,Egg.HEIGHT);
         this.isOut=false;
     }
 
@@ -27,8 +27,5 @@ export default class Egg extends Mobile{
         }
     }
 
-    isOut(){
-        return this.isOut;
-    }
 
 }
