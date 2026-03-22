@@ -1,4 +1,5 @@
 import Basket from "./basket";
+import Egg from "./egg";
 export default class Game {
 
    canvas;
@@ -12,6 +13,11 @@ export default class Game {
       this.rockets=[];
       this.score=0;
       this.animation=null;
+      this.timer=setInterval(() => {
+         if(Math.random()<=0.75){   
+            this.eggs.push(new Egg(Math.floor(Math.random()*this.canvas.width)-Egg.WIDTH));
+         }
+      },1000);
    }
 
    /** donne accès au canvas correspondant à la zone de jeu */
@@ -71,7 +77,7 @@ export default class Game {
       this.player.move(this.canvas);
       //this.rockets.forEach( elt=>elt.move(this.canvas));
       //this.eggs.forEach(elt=>elt.move(this.canvas));
-      //getsion des collision
+      //gestion des collision
       this.animation=window.requestAnimationFrame(this.animate.bind(this));
    }
 
