@@ -9,7 +9,7 @@ export default class Basket extends Mobile{
     static HEIGHT=94;
 
     constructor(x,y,delatX=0,deltaY=0){
-        super(x,y,delatX=0,deltaY=0,basketImgSrc,Basket.WIDTH,Basket.HEIGHT);
+        super(x,y,0,0,basketImgSrc,Basket.WIDTH,Basket.HEIGHT);
         this.keyManager=new KeyManager();
     }
     

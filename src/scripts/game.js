@@ -94,7 +94,7 @@ export default class Game {
     }else{
       this.timer=setInterval(() => {
          if(Math.random()<=0.75){   
-            this.eggs.push(new Egg(Math.floor(Math.random()*this.canvas.width)-Egg.WIDTH));
+            this.eggs.push(new Egg(Math.floor(Math.random()*(this.canvas.width+1))));
          }
       },1000);
       this.animate();
@@ -104,6 +104,7 @@ export default class Game {
 
    increaseScore(){
       this.score=this.score+Game.INCR;
+      document.getElementById("score").innerText=this.score;
    }
 
    decreaseScore(){
