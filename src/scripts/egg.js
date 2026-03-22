@@ -10,11 +10,23 @@ export default class Egg extends Mobile{
 
     constructor(x,y){
         super(x,y,0,4,tab_img[Math.floor(Math.random()*3)]);
+        this.isOut=false;
     }
 
     draw(context){
         context.drawImage(this.image,this.x,this.y);
     }
 
+    move(canvas){
+        this.x=this.x+this.deltaX;
+        this.y=this.deltaY+this.y;
+        if (this.y>=canvas.height){
+            this.isOut=true;
+        }
+    }
+
+    isOut(){
+        return this.isOut;
+    }
 
 }
