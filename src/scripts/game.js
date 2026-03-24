@@ -94,7 +94,7 @@ export default class Game {
     }else{
       this.timer=setInterval(() => {
          if(Math.random()<=0.75){   
-            this.eggs.push(new Egg(Math.floor(Math.random()*(this.canvas.width+1))));
+            this.eggs.push(new Egg(Math.abs(Math.floor(Math.random()*(this.canvas.width+1)-Egg.WIDTH))));
          }
       },1000);
       this.animate();
