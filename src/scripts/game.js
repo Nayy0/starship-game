@@ -15,6 +15,7 @@ export default class Game {
       this.score=0;
       this.animation=null;
       this.timer=null;
+      this.life=3;
    }
 
    /** donne accès au canvas correspondant à la zone de jeu */
@@ -85,6 +86,12 @@ export default class Game {
          });
       this.eggs=this.eggs.filter(elt=>!elt.collisionWith(this.player));
       this.eggs=this.eggs.filter(elt=>!elt.collisionWithArray(this.rockets));
+      this.rockets.forEach(elt=>{
+         if(elt.collisionWith(this.player)){
+            this.decreaseScore();
+
+         }
+      });
       this.eggs.forEach(elt=>elt.draw(this.context));
       this.rockets.forEach(elt=>elt.draw(this.context));
       this.animation=window.requestAnimationFrame(this.animate.bind(this));
@@ -102,7 +109,7 @@ export default class Game {
          if(Math.random()<0.75){   
             this.eggs.push(new Egg(Math.abs(Math.floor(Math.random()*(this.canvas.width+1)-Egg.WIDTH)),-Egg.HEIGHT));
          }
-         if(Math.random()<1){
+         if(Math.random()<0.5){
             this.rockets.push(new Rocket(-Rocket.WIDTH,Math.floor(Math.random()*(this.canvas.height-Rocket.HEIGHT))));
          }
       },1000);
@@ -118,6 +125,15 @@ export default class Game {
 
    decreaseScore(){
       this.score=this.score-Game.DECR;
+      if(this.life>1){
+         document.getElementById("life-"+this.life).remove()
+         this.life--;
+      }
+      else{
+         document.getElementById("life-1").remove();
+         clearInterval(this.timer);
+         
+      }
    }
 }
 
