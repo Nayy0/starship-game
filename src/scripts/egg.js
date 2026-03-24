@@ -10,13 +10,9 @@ export default class Egg extends Mobile{
     static HEIGHT=83;
     static WIDTH=64;
 
-    constructor(x){
-        super(x,-Egg.HEIGHT,0,4,Egg.TAB_IMG[Math.floor(Math.random()*3)],Egg.WIDTH,Egg.HEIGHT);
+    constructor(x,y){
+        super(x,y,0,4,Egg.TAB_IMG[Math.floor(Math.random()*3)],Egg.WIDTH,Egg.HEIGHT);
         this.isOut=false;
-    }
-
-    draw(context){
-        context.drawImage(this.image,this.x,this.y);
     }
 
     move(canvas){

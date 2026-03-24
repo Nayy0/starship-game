@@ -29,5 +29,15 @@ export default class Mobile{
     collisionWith(obstacle){
         return (this.x < obstacle.x + obstacle.width) && (this.x + this.width > obstacle.x) && (this.y < obstacle.y + obstacle.height) && (this.y + this.height > obstacle.y);
     }
+
+    collisionWithArray(array){
+        let bools=array.map(elt=>this.collisionWith(elt));
+        for(let i in bools){
+            if(bools[i]==true){
+                return true;
+            }
+        }
+        return false;
+    }
 }
 

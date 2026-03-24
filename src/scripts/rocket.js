@@ -7,8 +7,7 @@ export default class Rocket extends Mobile{
     static HEIGHT=38;
 
     constructor(x,y){
-        super(x,y,rocketImgSrc,Rocket.WIDTH,Rocket.HEIGHT);
-        this.deltaX=6;
+        super(x,y,6,0,rocketImgSrc,Rocket.WIDTH,Rocket.HEIGHT);
         this.isOut=false;
     }
 

@@ -8,13 +8,9 @@ export default class Basket extends Mobile{
     static WIDTH=128;
     static HEIGHT=94;
 
-    constructor(x,y,delatX=0,deltaY=0){
+    constructor(x,y){
         super(x,y,0,0,basketImgSrc,Basket.WIDTH,Basket.HEIGHT);
         this.keyManager=new KeyManager();
-    }
-    
-    draw(context){
-        context.drawImage(this.image,this.x,this.y);
     }
 
     moveLeft() {              

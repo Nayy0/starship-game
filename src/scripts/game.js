@@ -1,5 +1,6 @@
 import Basket from "./basket";
 import Egg from "./egg";
+import Rocket from "./rocket";
 export default class Game {
 
    static INCR=100;
@@ -72,9 +73,10 @@ export default class Game {
       this.player.draw(this.context);
       
       this.player.move(this.canvas);
-      //this.rockets.forEach( elt=>elt.move(this.canvas));
-      
+      this.rockets.forEach( elt=>elt.move(this.canvas));
+      this.rockets=this.rockets.filter(elt=>!elt.isOut);
       this.eggs.forEach(elt=>elt.move(this.canvas));
+      
       this.eggs=this.eggs.filter(elt=>!elt.isOut);
       this.eggs.forEach(elt=>{
          if (elt.collisionWith(this.player)){
@@ -82,9 +84,13 @@ export default class Game {
          }
          });
       this.eggs=this.eggs.filter(elt=>!elt.collisionWith(this.player));
+      this.eggs=this.eggs.filter(elt=>!elt.collisionWithArray(this.rockets));
       this.eggs.forEach(elt=>elt.draw(this.context));
+      this.rockets.forEach(elt=>elt.draw(this.context));
       this.animation=window.requestAnimationFrame(this.animate.bind(this));
    }
+
+
 
    startAndStop(){
     if(this.animation!=null){
@@ -93,8 +99,11 @@ export default class Game {
       clearInterval(this.timer);
     }else{
       this.timer=setInterval(() => {
-         if(Math.random()<=0.75){   
-            this.eggs.push(new Egg(Math.abs(Math.floor(Math.random()*(this.canvas.width+1)-Egg.WIDTH))));
+         if(Math.random()<0.75){   
+            this.eggs.push(new Egg(Math.abs(Math.floor(Math.random()*(this.canvas.width+1)-Egg.WIDTH)),-Egg.HEIGHT));
+         }
+         if(Math.random()<1){
+            this.rockets.push(new Rocket(-Rocket.WIDTH,Math.floor(Math.random()*(this.canvas.height-Rocket.HEIGHT))));
          }
       },1000);
       this.animate();
