@@ -16,55 +16,60 @@ export default class Game {
       this.animation=null;
       this.timer=null;
       this.life=3;
+
    }
 
    /** donne accès au canvas correspondant à la zone de jeu */
    
 
    keyDownActionHandler(event){
-      switch(event.key){
-         case "ArrowLeft":
-         case"Left":
-            this.player.keyManager.leftPressed();
-            break;
-         case "ArrowRight":
-         case"Left":
-            this.player.keyManager.rightPressed();
-            break;
-         case "ArrowUp":
-         case "Up":
-            this.player.keyManager.upPressed();
-            break;
-         case "ArrowDown":
-         case "Down":
-            this.player.keyManager.downPressed();
-            break;
-         default : return;
-      }
-      event.preventDefault();
+      //if (this.player!=null){
+         switch(event.key){
+            case "ArrowLeft":
+            case"Left":
+               this.player.keyManager.leftPressed();
+               break;
+            case "ArrowRight":
+            case"Left":
+               this.player.keyManager.rightPressed();
+               break;
+            case "ArrowUp":
+            case "Up":
+               this.player.keyManager.upPressed();
+               break;
+            case "ArrowDown":
+            case "Down":
+               this.player.keyManager.downPressed();
+               break;
+            default : return;
+         }
+         event.preventDefault();
+      //}
    }
 
    keyUpActionHandler(event) {
-   switch (event.key) {
-      case "ArrowLeft":
-      case "Left":
-         this.player.keyManager.leftReleased();
-         break;
-      case "ArrowRight":
-      case "Right":
-         this.player.keyManager.rightReleased();
-         break;
-      case "ArrowUp":
-      case "Up":
-         this.player.keyManager.upReleased();
-         break;
-      case "ArrowDown":
-      case "Down":
-         this.player.keyManager.downReleased();
-         break;
-      default : return;
-      }
-      event.preventDefault();
+      //if (this.player!=null){
+         switch (event.key) {
+            case "ArrowLeft":
+            case "Left":
+               this.player.keyManager.leftReleased();
+               break;
+            case "ArrowRight":
+            case "Right":
+               this.player.keyManager.rightReleased();
+               break;
+            case "ArrowUp":
+            case "Up":
+               this.player.keyManager.upReleased();
+               break;
+            case "ArrowDown":
+            case "Down":
+               this.player.keyManager.downReleased();
+               break;
+            default : return;
+            }
+            event.preventDefault();
+         //}
    }
 
 
@@ -89,9 +94,11 @@ export default class Game {
       this.rockets.forEach(elt=>{
          if(elt.collisionWith(this.player)){
             this.decreaseScore();
+            elt.isDestroyed=true;
 
          }
       });
+      this.rockets=this.rockets.filter(elt=>!elt.isDestroyed);
       this.eggs.forEach(elt=>elt.draw(this.context));
       this.rockets.forEach(elt=>elt.draw(this.context));
       this.animation=window.requestAnimationFrame(this.animate.bind(this));
@@ -100,11 +107,11 @@ export default class Game {
 
 
    startAndStop(){
-    if(this.animation!=null){
+    if(this.animation!=null && this.score!=0){
       window.cancelAnimationFrame(this.animation);
       this.animation=null;
       clearInterval(this.timer);
-    }else{
+    }else if (this.animation==null && !this.score!=0){
       this.timer=setInterval(() => {
          if(Math.random()<0.75){   
             this.eggs.push(new Egg(Math.abs(Math.floor(Math.random()*(this.canvas.width+1)-Egg.WIDTH)),-Egg.HEIGHT));
@@ -125,14 +132,20 @@ export default class Game {
 
    decreaseScore(){
       this.score=this.score-Game.DECR;
+      document.getElementById("score").innerText=this.score;
       if(this.life>1){
-         document.getElementById("life-"+this.life).remove()
+         let rocket=document.getElementById('life-'+this.life.toString());
+         rocket.remove();
          this.life--;
       }
       else{
-         document.getElementById("life-1").remove();
+         let rocket=document.getElementById("life-1");
+         rocket.remove();
+         this.life--;
+         window.cancelAnimationFrame(this.animation);
+         this.animation=null;
          clearInterval(this.timer);
-         
+         this.context.clearRect(0,0,this.canvas.width,this.canvas.height);
       }
    }
 }

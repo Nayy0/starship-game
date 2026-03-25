@@ -9,6 +9,7 @@ export default class Rocket extends Mobile{
     constructor(x,y){
         super(x,y,6,0,rocketImgSrc,Rocket.WIDTH,Rocket.HEIGHT);
         this.isOut=false;
+        this.isDestroyed=false;
     }
 
     move(canvas){
