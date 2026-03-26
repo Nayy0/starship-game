@@ -29,5 +29,11 @@ tp3$  npm run dev-server
 ## Votre travail
 
 ### Execution du projet
-Placez-vous dans le fichier `../tp3/` et executer les commandes suivantes : `npm run dev-server`
+Placez-vous dans le fichier `../tp3/` et executer les commandes suivantes : 
+`npm install`
+`npm run build`
+`firefox dist/index.html`
+
+### Etat du jeu
+Le jeu se démarre en appuyant sur start. Après avoir perdu toutes vos vies, il suffit d'appuyer sur start pour relancer une nouvelle partie. 
 
