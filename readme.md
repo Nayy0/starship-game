@@ -35,5 +35,5 @@ Placez-vous dans le fichier `../tp3/` et executer les commandes suivantes :
 `firefox dist/index.html`
 
 ### Etat du jeu
-Le jeu se démarre en appuyant sur start. Après avoir perdu toutes vos vies, il suffit d'appuyer sur start pour relancer une nouvelle partie. 
+Le jeu se démarre en appuyant sur start. Après avoir perdu toutes vos vies, il suffit d'appuyer sur start pour relancer une nouvelle partie. Tout à été effectué, le jeu ne comporte à priori pas de bug. Toutes les fonctionnalités demandés ont été mis en place.
 
