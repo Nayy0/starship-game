@@ -32,12 +32,7 @@ export default class Mobile{
 
     collisionWithArray(array){
         let bools=array.map(elt=>this.collisionWith(elt));
-        for(let i in bools){
-            if(bools[i]==true){
-                return true;
-            }
-        }
-        return false;
+        return bools.reduce((previous,element)=>previous||element,false);
     }
 }
 

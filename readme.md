@@ -28,5 +28,6 @@ tp3$  npm run dev-server
 
 ## Votre travail
 
-Expliquez ici comment exécuter votre projet. Vous pouvez également ajouter toute précision utile sur votre travail.
+### Execution du projet
+Placez-vous dans le fichier `../tp3/` et executer les commandes suivantes : `npm run dev-server`
 

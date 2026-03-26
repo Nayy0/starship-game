@@ -9,7 +9,7 @@ export default class Game {
    constructor(canvas) {
       this.canvas = canvas;
       this.context=this.canvas.getContext("2d");
-      this.player=new Basket(50,50);
+      this.player=new Basket(this.canvas.width/2-Basket.WIDTH/2,this.canvas.height/2-Basket.HEIGHT/2);
       this.eggs=[];
       this.rockets=[];
       this.score=0;
@@ -74,6 +74,7 @@ export default class Game {
 
 
    animate(){
+      console.log("roro2");
       this.context.clearRect(0,0,this.canvas.width,this.canvas.height);
       this.player.handleMoveKeys();
       this.player.draw(this.context);
@@ -101,17 +102,21 @@ export default class Game {
       this.rockets=this.rockets.filter(elt=>!elt.isDestroyed);
       this.eggs.forEach(elt=>elt.draw(this.context));
       this.rockets.forEach(elt=>elt.draw(this.context));
-      this.animation=window.requestAnimationFrame(this.animate.bind(this));
+      if (this.life!=0){
+         this.animation=window.requestAnimationFrame(this.animate.bind(this));
+      }else{
+         this.context.clearRect(0,0,this.canvas.width,this.canvas.height);
+      }
    }
 
 
 
    startAndStop(){
-    if(this.animation!=null && this.score!=0){
+    if(this.animation!=null && this.life!=0){
       window.cancelAnimationFrame(this.animation);
       this.animation=null;
       clearInterval(this.timer);
-    }else if (this.animation==null && !this.score!=0){
+    }else if (this.animation==null && this.life!=0){
       this.timer=setInterval(() => {
          if(Math.random()<0.75){   
             this.eggs.push(new Egg(Math.abs(Math.floor(Math.random()*(this.canvas.width+1)-Egg.WIDTH)),-Egg.HEIGHT));
@@ -122,6 +127,17 @@ export default class Game {
       },1000);
       this.animate();
 
+    }else if (this.life==0){
+      this.reset();
+      this.timer=setInterval(() => {
+         if(Math.random()<0.75){   
+            this.eggs.push(new Egg(Math.floor(Math.random()*(this.canvas.width-Egg.WIDTH)),-Egg.HEIGHT));
+         }
+         if(Math.random()<0.5){
+            this.rockets.push(new Rocket(-Rocket.WIDTH,Math.floor(Math.random()*(this.canvas.height-Rocket.HEIGHT))));
+         }
+      },1000);
+      this.animate();
     }
   }
 
@@ -146,7 +162,29 @@ export default class Game {
          this.animation=null;
          clearInterval(this.timer);
          this.context.clearRect(0,0,this.canvas.width,this.canvas.height);
+         
+
+         window.alert("No lifes remaining, your score is "+this.score);
       }
+   }
+
+   reset(){
+      this.player=new Basket(this.canvas.width/2-Basket.WIDTH/2,this.canvas.height/2-Basket.HEIGHT/2);
+      this.eggs=[];
+      this.rockets=[];
+      this.score=0;
+      this.animation=null;
+      this.timer=null;
+      this.life=3;
+      document.getElementById("score").innerText=this.score;
+      let lifes=document.getElementById("lifes");
+      for(let i=1;i<=3;i++){
+         let life_image=document.createElement("img");
+         life_image.setAttribute("src","images/rocket128-vertical.png");
+         life_image.setAttribute("id","life-"+i);
+         lifes.appendChild(life_image);
+      }
+      
    }
 }
 
